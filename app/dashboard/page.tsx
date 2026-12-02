@@ -1,17 +1,26 @@
 import { prisma } from "@/lib/prisma";
+import { requireUser } from "@/lib/dal";
 import { formatVND } from "@/lib/finance";
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
-  "use cache";
+  const user = await requireUser();
 
   const [incomeData, expenseData] = await Promise.all([
     prisma.transaction.aggregate({
       _sum: { amount: true },
-      where: { type: "INCOME" },
+      where: { 
+        userId: user.id,
+        type: "INCOME" 
+      },
     }),
     prisma.transaction.aggregate({
       _sum: { amount: true },
-      where: { type: "EXPENSE" },
+      where: { 
+        userId: user.id,
+        type: "EXPENSE" 
+      },
     }),
   ]);
 
