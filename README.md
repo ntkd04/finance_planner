@@ -2,7 +2,7 @@
 
 Ứng dụng quản lý chi tiêu cá nhân giúp theo dõi thu chi, trực quan hóa dữ liệu bằng biểu đồ và quản lý danh sách món đồ mong muốn (wishlist).
 
-- **Link Production:** [Điền link Vercel của bạn, VD: https://finance-planner-abc.vercel.app]
+- **Link Production:** https://finance-planner-ecwn.vercel.app/
 - **Tài khoản Demo:** Email: demo@example.com / Mật khẩu: password123
 
 ## Ảnh chụp màn hình
