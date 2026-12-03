@@ -18,7 +18,7 @@ export function TransactionFilters({
 
   const handleFilterChange = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (value === "ALL" || value === "") {
+    if (value === "") {
       params.delete(key);
     } else {
       params.set(key, value);
@@ -27,11 +27,12 @@ export function TransactionFilters({
   };
 
   return (
-    <div className="flex gap-2 mb-4 flex-wrap">
+    <div className="flex flex-col sm:flex-row gap-3 w-full">
       <select
+        name="range"
         value={range}
         onChange={(e) => handleFilterChange("range", e.target.value)}
-        className="border p-2 rounded"
+        className="border border-pink-100 bg-white/50 p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 transition-all text-slate-700 font-medium text-sm"
       >
         <option value="this-month">Tháng này</option>
         <option value="last-month">Tháng trước</option>
@@ -39,20 +40,22 @@ export function TransactionFilters({
       </select>
 
       <select
+        name="type"
         value={type || "ALL"}
         onChange={(e) => handleFilterChange("type", e.target.value)}
-        className="border p-2 rounded"
+        className="border border-pink-100 bg-white/50 p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 transition-all text-slate-700 font-medium text-sm"
       >
         <option value="ALL">Thu và Chi</option>
         {TransactionTypes.map((t) => (
-          <option key={t} value={t}>{t === "INCOME" ? "Thu" : "Chi"}</option>
+          <option key={t} value={t}>{t === "INCOME" ? "Thu nhập" : "Chi tiêu"}</option>
         ))}
       </select>
 
       <select
+        name="category"
         value={category || "ALL"}
         onChange={(e) => handleFilterChange("category", e.target.value)}
-        className="border p-2 rounded"
+        className="border border-pink-100 bg-white/50 p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 transition-all text-slate-700 font-medium text-sm"
       >
         <option value="ALL">Tất cả danh mục</option>
         {Categories.map((c) => (

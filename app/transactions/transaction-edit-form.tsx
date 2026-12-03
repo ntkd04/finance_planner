@@ -40,7 +40,7 @@ export function TransactionEditForm({ transaction, onSuccess }: Props) {
         <select
           name="type"
           defaultValue={v.type ?? transaction.type}
-          className="border p-2 w-full rounded mt-1"
+          className="border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 p-2 w-full rounded mt-1"
           aria-invalid={!!err.type}
         >
           {TransactionTypes.map((t) => (
@@ -60,7 +60,7 @@ export function TransactionEditForm({ transaction, onSuccess }: Props) {
           min={1}
           placeholder="Nhập số tiền"
           defaultValue={v.amount ?? transaction.amount}
-          className="border p-2 w-full rounded mt-1"
+          className="border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 p-2 w-full rounded mt-1"
           aria-invalid={!!err.amount}
         />
         {err.amount && <p className="text-red-600 text-sm mt-1">{err.amount[0]}</p>}
@@ -74,7 +74,7 @@ export function TransactionEditForm({ transaction, onSuccess }: Props) {
           maxLength={120}
           placeholder="Mô tả giao dịch"
           defaultValue={v.description ?? transaction.description}
-          className="border p-2 w-full rounded mt-1"
+          className="border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 p-2 w-full rounded mt-1"
           aria-invalid={!!err.description}
         />
         {err.description && <p className="text-red-600 text-sm mt-1">{err.description[0]}</p>}
@@ -85,7 +85,7 @@ export function TransactionEditForm({ transaction, onSuccess }: Props) {
         <select
           name="category"
           defaultValue={v.category ?? transaction.category}
-          className="border p-2 w-full rounded mt-1"
+          className="border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 p-2 w-full rounded mt-1"
           aria-invalid={!!err.category}
         >
           {Categories.map((cat) => (
@@ -101,7 +101,7 @@ export function TransactionEditForm({ transaction, onSuccess }: Props) {
           type="date"
           name="date"
           defaultValue={v.date ?? transaction.date}
-          className="border p-2 w-full rounded mt-1"
+          className="border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 p-2 w-full rounded mt-1"
           aria-invalid={!!err.date}
         />
         {err.date && <p className="text-red-600 text-sm mt-1">{err.date[0]}</p>}
@@ -110,7 +110,7 @@ export function TransactionEditForm({ transaction, onSuccess }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="mt-4 px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50 w-full font-semibold"
+        className="mt-4 px-4 py-2 bg-pink-500 text-white rounded disabled:opacity-50 w-full font-semibold"
       >
         {pending ? "Đang cập nhật..." : "Lưu thay đổi"}
       </button>

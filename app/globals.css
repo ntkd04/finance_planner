@@ -11,5 +11,5 @@
 
 /* Style cơ bản cho input, button, select */
 input, select, button {
-  @apply rounded border p-2;
+  @apply rounded border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 p-2;
 }
